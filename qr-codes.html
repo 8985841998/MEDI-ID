@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient QR Codes - MedID System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        success: '#28A745'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .qr-code-container {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+        }
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Patient QR Codes</h1>
+            <p class="text-gray-600">Universal Medical ID System - Demo QR Codes</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Instructions</h2>
+            <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                <li>These QR codes contain the patient ID only</li>
+                <li>Print this page for physical distribution</li>
+                <li>Scan these codes using the MedID app to access patient information</li>
+                <li>Each code corresponds to a sample patient in the system</li>
+            </ul>
+        </div>
+        
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-6">
+            <!-- Patient 1 -->
+            <div class="qr-code-container bg-white rounded-lg shadow-md overflow-hidden break-inside-avoid mb-6">
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">John Doe</h3>
+                            <p class="text-gray-600">ID: P001</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+                            O+
+                        </span>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <div class="flex justify-center">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=P001" alt="QR Code for John Doe" class="w-40 h-40">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="downloadQR('P001')" class="inline-flex items-center text-primary hover:text-blue-700 font-medium">
+                            <i class="fas fa-download mr-2"></i> Download QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patient 2 -->
+            <div class="qr-code-container bg-white rounded-lg shadow-md overflow-hidden break-inside-avoid mb-6">
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Sarah Wilson</h3>
+                            <p class="text-gray-600">ID: P002</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+                            B-
+                        </span>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <div class="flex justify-center">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=P002" alt="QR Code for Sarah Wilson" class="w-40 h-40">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="downloadQR('P002')" class="inline-flex items-center text-primary hover:text-blue-700 font-medium">
+                            <i class="fas fa-download mr-2"></i> Download QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patient 3 -->
+            <div class="qr-code-container bg-white rounded-lg shadow-md overflow-hidden break-inside-avoid mb-6">
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Ahmed Khan</h3>
+                            <p class="text-gray-600">ID: P003</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+                            A+
+                        </span>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <div class="flex justify-center">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=P003" alt="QR Code for Ahmed Khan" class="w-40 h-40">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="downloadQR('P003')" class="inline-flex items-center text-primary hover:text-blue-700 font-medium">
+                            <i class="fas fa-download mr-2"></i> Download QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patient 4 -->
+            <div class="qr-code-container bg-white rounded-lg shadow-md overflow-hidden break-inside-avoid mb-6">
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Maria Garcia</h3>
+                            <p class="text-gray-600">ID: P004</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+                            AB-
+                        </span>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <div class="flex justify-center">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=P004" alt="QR Code for Maria Garcia" class="w-40 h-40">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="downloadQR('P004')" class="inline-flex items-center text-primary hover:text-blue-700 font-medium">
+                            <i class="fas fa-download mr-2"></i> Download QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Patient 5 -->
+            <div class="qr-code-container bg-white rounded-lg shadow-md overflow-hidden break-inside-avoid mb-6">
+                <div class="p-5">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900">Raj Patel</h3>
+                            <p class="text-gray-600">ID: P005</p>
+                        </div>
+                        <span class="bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded">
+                            B+
+                        </span>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-4 mb-4">
+                        <div class="flex justify-center">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=P005" alt="QR Code for Raj Patel" class="w-40 h-40">
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button onclick="downloadQR('P005')" class="inline-flex items-center text-primary hover:text-blue-700 font-medium">
+                            <i class="fas fa-download mr-2"></i> Download QR Code
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-10">
+            <button onclick="window.print()" class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full inline-flex items-center">
+                <i class="fas fa-print mr-2"></i> Print All QR Codes
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function downloadQR(patientId) {
+            // Create a temporary container for the QR code
+            const tempContainer = document.createElement('div');
+            tempContainer.id = 'temp-qr-container';
+            tempContainer.style.position = 'absolute';
+            tempContainer.style.left = '-9999px';
+            document.body.appendChild(tempContainer);
+            
+            // Generate QR code
+            const qrCode = new QRCode(tempContainer, {
+                text: patientId,
+                width: 500,
+                height: 500,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+            
+            // Wait a bit for the QR code to be generated
+            setTimeout(() => {
+                // Get the canvas element
+                const canvas = tempContainer.querySelector('canvas');
+                if (canvas) {
+                    // Convert to data URL
+                    const dataURL = canvas.toDataURL('image/png');
+                    
+                    // Create download link
+                    const link = document.createElement('a');
+                    link.href = dataURL;
+                    link.download = `patient-${patientId}-qrcode.png`;
+                    
+                    // Trigger download
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                }
+                
+                // Clean up
+                document.body.removeChild(tempContainer);
+            }, 100);
+        }
+    </script>
+</body>
+</html>

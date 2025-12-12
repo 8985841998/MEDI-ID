@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Logs
+logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Environment files
+.env*
+
+# Temporary files
+*.tmp
+*.temp
+
+# QR code folder (if you want to exclude it)
+# qrcodes_of_patients/

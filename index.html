@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Medical ID System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        success: '#28A745',
+                        secondary: '#6c757d',
+                        danger: '#dc3545',
+                        warning: '#ffc107',
+                        info: '#17a2b8'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dark {
+            background-color: #121212;
+            color: #f5f5f5;
+        }
+        .dark .bg-light {
+            background-color: #1e1e1e !important;
+        }
+        .dark .text-dark {
+            color: #f5f5f5 !important;
+        }
+        .scanner-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .loading-spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: #007BFF;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .patient-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .patient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 min-h-screen">
+    <div id="app" class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="bg-white dark:bg-gray-800 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 flex items-center">
+                            <i class="fas fa-heartbeat text-primary text-2xl mr-2"></i>
+                            <span class="font-bold text-xl text-gray-800 dark:text-white">MedID</span>
+                        </div>
+                        <div class="hidden md:ml-6 md:flex md:space-x-8">
+                            <button id="public-tab" class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 hover:text-gray-700 dark:hover:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                                Public Access
+                            </button>
+                            <button id="doctor-tab" class="border-transparent text-gray-500 dark:text-gray-300 hover:border-gray-300 hover:text-gray-700 dark:hover:text-white inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                                Doctor Portal
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center">
+                        <button id="theme-toggle" class="p-2 rounded-full text-gray-500 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Public View -->
+                <div id="public-view" class="tab-content active">
+                    <div class="text-center py-10">
+                        <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Universal Medical ID System</h1>
+                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">Access critical medical information instantly</p>
+                        
+                        <div class="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden md:max-w-2xl p-6">
+                            <div class="text-center">
+                                <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Emergency Access</h2>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6">Scan a patient's QR code to view critical medical information</p>
+                                
+                                <button id="scan-qr-btn" class="bg-primary hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full text-lg mb-4 w-full">
+                                    <i class="fas fa-camera mr-2"></i> Scan QR Code
+                                </button>
+                                
+                                <div class="relative my-6">
+                                    <div class="absolute inset-0 flex items-center">
+                                        <div class="w-full border-t border-gray-300 dark:border-gray-600"></div>
+                                    </div>
+                                    <div class="relative flex justify-center text-sm">
+                                        <span class="px-2 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">
+                                            Or upload QR image
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <input type="file" id="qr-upload" accept="image/*" class="hidden">
+                                <button id="upload-qr-btn" class="border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium py-2 px-4 rounded w-full">
+                                    <i class="fas fa-upload mr-2"></i> Upload QR Image
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Demo patients section removed as per requirements -->
+                    </div>
+                </div>
+
+                <!-- Doctor View -->
+                <div id="doctor-view" class="tab-content">
+                    <div id="login-section">
+                        <div class="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden p-6 mt-10">
+                            <div class="text-center">
+                                <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-2">Doctor Portal</h2>
+                                <p class="text-gray-600 dark:text-gray-300 mb-6">Secure access to complete patient records</p>
+                                
+                                <form id="login-form">
+                                    <div class="mb-4">
+                                        <label for="doctor-id" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2 text-left">Doctor ID</label>
+                                        <input type="text" id="doctor-id" class="shadow appearance-none border border-gray-300 dark:border-gray-600 rounded w-full py-2 px-3 text-gray-700 dark:text-white dark:bg-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your Doctor ID">
+                                    </div>
+                                    <div class="mb-6">
+                                        <label for="password" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2 text-left">Password</label>
+                                        <input type="password" id="password" class="shadow appearance-none border border-gray-300 dark:border-gray-600 rounded w-full py-2 px-3 text-gray-700 dark:text-white dark:bg-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your password">
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <button type="submit" class="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full">
+                                            Sign In
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="dashboard-section" class="hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Doctor Dashboard</h1>
+                            <button id="logout-btn" class="bg-danger hover:bg-red-700 text-white py-2 px-4 rounded">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6">
+                            <h2 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Patient Lookup</h2>
+                            <div class="flex flex-col md:flex-row gap-4">
+                                <button id="scan-patient-qr" class="bg-primary hover:bg-blue-700 text-white py-2 px-4 rounded flex items-center justify-center">
+                                    <i class="fas fa-camera mr-2"></i> Scan Patient QR
+                                </button>
+                                <input type="file" id="patient-qr-upload" accept="image/*" class="hidden">
+                                <button id="upload-patient-qr" class="border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 py-2 px-4 rounded flex items-center justify-center">
+                                    <i class="fas fa-upload mr-2"></i> Upload Patient QR
+                                </button>
+                                <input type="text" id="manual-patient-id" placeholder="Enter Patient ID manually" class="shadow appearance-none border border-gray-300 dark:border-gray-600 rounded py-2 px-3 text-gray-700 dark:text-white dark:bg-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-primary flex-grow">
+                                <button id="lookup-patient" class="bg-success hover:bg-green-700 text-white py-2 px-4 rounded">
+                                    Lookup
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div id="patient-profile" class="hidden">
+                            <!-- Patient profile will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Scanner Modal -->
+                <div id="scanner-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg p-6 w-full max-w-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Scan QR Code</h3>
+                            <button id="close-scanner" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div id="reader" class="scanner-container w-full"></div>
+                        <div class="mt-4 text-center">
+                            <p class="text-gray-600 dark:text-gray-300">Position the QR code within the frame</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Loading Overlay -->
+                <div id="loading-overlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+                    <div class="text-center">
+                        <div class="loading-spinner mx-auto mb-4"></div>
+                        <p class="text-white text-lg">Processing QR Code...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

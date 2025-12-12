@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Instructions - MedID System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#007BFF',
+                        success: '#28A745'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">QR Code Usage Instructions</h1>
+            <p class="text-gray-600">Universal Medical ID System</p>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">How to Use QR Codes</h2>
+            
+            <div class="space-y-6">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-blue-800 font-bold">1</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-medium text-gray-900">Locate QR Codes</h3>
+                        <p class="mt-2 text-gray-600">
+                            All patient QR codes are stored in the <code class="bg-gray-100 px-2 py-1 rounded">qrcodes_of_patients</code> folder.
+                            Each file is named in the format <code class="bg-gray-100 px-2 py-1 rounded">patient_{ID}_qrcode.png</code>.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-blue-800 font-bold">2</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-medium text-gray-900">Public Access (Emergency Information)</h3>
+                        <p class="mt-2 text-gray-600">
+                            On the main application page:
+                        </p>
+                        <ol class="mt-2 list-decimal list-inside space-y-2 text-gray-600">
+                            <li>Click "Upload QR Image" in the public access section</li>
+                            <li>Select a QR code image from the <code class="bg-gray-100 px-2 py-1 rounded">qrcodes_of_patients</code> folder</li>
+                            <li>The system will automatically decode the QR code and display emergency patient information</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
+                        <span class="text-blue-800 font-bold">3</span>
+                    </div>
+                    <div class="ml-4">
+                        <h3 class="text-lg font-medium text-gray-900">Doctor Access (Complete Patient Profile)</h3>
+                        <p class="mt-2 text-gray-600">
+                            After logging into the doctor portal:
+                        </p>
+                        <ol class="mt-2 list-decimal list-inside space-y-2 text-gray-600">
+                            <li>Click "Upload Patient QR" in the patient lookup section</li>
+                            <li>Select a QR code image from the <code class="bg-gray-100 px-2 py-1 rounded">qrcodes_of_patients</code> folder</li>
+                            <li>The system will automatically decode the QR code and display the complete patient profile</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Available Patient QR Codes</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">John Doe (P001)</h3>
+                    <p class="text-sm text-gray-500 mt-1">45y, O+, Diabetic</p>
+                    <p class="text-sm text-gray-500">File: patient_P001_qrcode.png</p>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">Sarah Wilson (P002)</h3>
+                    <p class="text-sm text-gray-500 mt-1">32y, B-, Pregnant</p>
+                    <p class="text-sm text-gray-500">File: patient_P002_qrcode.png</p>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">Ahmed Khan (P003)</h3>
+                    <p class="text-sm text-gray-500 mt-1">28y, A+, Asthma</p>
+                    <p class="text-sm text-gray-500">File: patient_P003_qrcode.png</p>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">Maria Garcia (P004)</h3>
+                    <p class="text-sm text-gray-500 mt-1">67y, AB-, Heart Disease</p>
+                    <p class="text-sm text-gray-500">File: patient_P004_qrcode.png</p>
+                </div>
+                
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <h3 class="font-medium text-gray-900">Raj Patel (P005)</h3>
+                    <p class="text-sm text-gray-500 mt-1">23y, B+, Appendectomy</p>
+                    <p class="text-sm text-gray-500">File: patient_P005_qrcode.png</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <a href="./" class="inline-flex items-center px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">
+                <i class="fas fa-arrow-left mr-2"></i> Back to Main Application
+            </a>
+        </div>
+    </div>
+</body>
+</html>

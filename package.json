@@ -1,0 +1,33 @@
+{
+  "name": "universal-medical-id-system",
+  "version": "1.0.0",
+  "description": "A complete, interactive web application for an AI-enabled Universal Medical ID system with QR code functionality",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -l 3000",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "medical",
+    "healthcare",
+    "qr-code",
+    "patient-records",
+    "medical-id"
+  ],
+  "author": "MedID Systems",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.4.0",
+    "html5-qrcode": "^2.3.8",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
